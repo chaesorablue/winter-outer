@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>겨울 아우터 유형 테스트 - 나는 롱패딩파? 코트파?</title>
+<meta name="description" content="롱패딩 이불 무장? 떡볶이 코트 감성? 엄마 장롱 무스탕? 질문 12개로 보는 8가지 겨울 아우터 유형.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="겨울에 나는 롱패딩파? 코트파? 🧥❄️">
+<meta property="og:description" content="질문 12개, 1분! 숏패딩부터 엄마 장롱 무스탕까지, 내 겨울 아우터 유형은?">
+<meta property="og:image" content="https://chaesorablue.github.io/winter-outer/og.png">
+<meta property="og:url" content="https://chaesorablue.github.io/winter-outer/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chaesorablue.github.io/winter-outer/og.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* 겨울 아침: 눈빛·하늘빛 바탕에 결과 색이 번짐. 질문은 엄지로 누르기 쉬운 큰 버튼 두 개 */
+:root{
+  --bg1:#eef4fb; --bg2:#d6e4f5; --ink:#33264a; --muted:#665a78; --card:#fffdf8e8;
+  --pick:#3f6fb5; --pick-dark:#284c85; --pick-ink:#fff;
+  --f-display:"Jua","Gowun Dodum",system-ui,sans-serif;
+  --f-body:"Gowun Dodum","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;word-break:keep-all;overflow-wrap:break-word}
+body{font-family:var(--f-body);color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;
+  min-height:100vh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border-radius:24px;padding:24px 20px;box-shadow:0 10px 30px #33264a14}
+h1,h2{font-family:var(--f-display);font-weight:400;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
+
+.intro{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;background:#f6e6df}
+.intro h1{font-size:clamp(32px,8.6vw,44px);line-height:1.15}
+.intro p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.cta{background:var(--pick);color:var(--pick-ink);border:0;border-radius:999px;padding:16px 36px;font-family:var(--f-display);font-size:22px;box-shadow:0 6px 0 var(--pick-dark)}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 var(--pick-dark)}
+.meta{font-size:13px;color:var(--muted)}
+
+.bar{height:10px;background:#fff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pick);border-radius:99px;transition:width .3s}
+.qn{font-family:var(--f-display);color:var(--pick-dark);font-size:18px;margin-top:14px}
+.q h2{font-size:clamp(22px,6vw,27px);line-height:1.35;margin:6px 0 18px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{text-align:left;background:#fff;border:2px solid #fff;border-radius:16px;padding:16px 18px;font-size:17px;line-height:1.45;color:var(--ink);box-shadow:0 3px 0 #33264a1a;transition:border-color .15s,transform .1s}
+.opt:hover{border-color:var(--pick)}
+.opt:active{transform:scale(.98)}
+.back{background:none;border:0;color:var(--muted);font-size:14px;padding:8px 0 0;align-self:flex-start}
+
+.res{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.res .lab{font-size:14px;color:var(--muted)}
+.res .ph{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block;background:#f6e6df}
+.res .ai{font-size:12px;color:var(--muted)}
+.res h1{font-size:clamp(28px,7.6vw,40px);line-height:1.2}
+.res .one{font-size:18px;line-height:1.55;margin:0;max-width:26em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tags span{background:#fff;border-radius:99px;padding:4px 12px;font-size:14px}
+.sec{display:flex;flex-direction:column}
+.sec h3{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0 0 8px}
+.sec ul{margin:0;padding-left:20px;line-height:1.7;font-size:16px}
+.sec p{margin:0;line-height:1.7;font-size:16px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{background:#fff;border-radius:16px;padding:10px 10px 14px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.m img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;background:#f6e6df}
+.m .k{font-size:13px;color:var(--muted)}
+.m b{font-family:var(--f-display);font-weight:400;font-size:17px;word-break:keep-all}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share button{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;text-align:center;font-family:var(--f-body)}
+.b1{background:var(--pick-dark);color:#fff}
+.b2{background:#fff;color:var(--ink)}
+.b3{grid-column:1/-1;background:var(--ink);color:#fff}
+.toast{min-height:20px;text-align:center;font-size:14px;color:var(--muted);margin-top:10px}
+.more{display:flex;flex-direction:column;gap:10px}
+.more a{display:block;background:#fff;border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.5}
+.more a b{display:block;font-size:16px}
+.ad{border:2px dashed #9dbbe3;background:#f5f9ff!important}
+.ad small{color:var(--muted)}
+.dex{display:flex;flex-direction:column;gap:10px}
+.dex button{display:flex;gap:12px;align-items:center;background:#fff;border:0;border-radius:14px;padding:10px 12px;text-align:left;color:inherit;width:100%}
+.dex img{width:60px;height:60px;object-fit:cover;border-radius:12px;flex:none;background:#f6e6df}
+.dex b{font-family:var(--f-display);font-weight:400;font-size:18px}
+.dex small{display:block;font-size:14px;color:var(--muted)}
+.foot{text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+.foot a{color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="card intro" id="v-intro">
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+    <h1>겨울에 나는<br>롱패딩파? 코트파?</h1>
+    <p>겨울 습관으로 보는 <b>나의 찰떡 겨울 아우터</b>!<br>누구나 OK, 마음 가는 쪽을 고르면 끝!</p>
+    <button class="cta" id="start" type="button">테스트 시작</button>
+    <div class="meta">질문 12개 · 1분 · 로그인·개인정보 없음</div>
+  </section>
+
+  <section class="card q" id="v-q" hidden>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <div class="qn" id="qn"></div>
+    <h2 id="qt"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back" type="button">← 이전 질문</button>
+  </section>
+
+  <div id="v-res" hidden style="display:flex;flex-direction:column;gap:16px">
+    <section class="card res">
+      <div class="lab" id="r-lab">겨울에 나는</div>
+      <img class="ph" id="r-img" alt="" width="640" height="640">
+      <div class="ai">※ AI로 그린 가상 캐릭터 일러스트예요</div>
+      <h1 id="r-name"></h1>
+      <p class="one" id="r-one"></p>
+      <div class="tags" id="r-tags"></div>
+    </section>
+    <section class="card sec">
+      <h3>이럴 때 딱 나</h3>
+      <ul id="r-list"></ul>
+    </section>
+    <section class="card sec">
+      <h3>찰떡 겨울 메이트 · 같이 쇼핑하면 티격태격</h3>
+      <div class="match" id="r-match"></div>
+    </section>
+    <section class="card sec">
+      <h3>겨울 200% 따뜻하게 나는 팁</h3>
+      <p id="r-tip"></p>
+    </section>
+    <section class="card">
+      <div class="share">
+        <button class="b1" id="sh" type="button">결과 공유하기</button>
+        <button class="b2" id="cp" type="button">링크 복사</button>
+        <button class="b2" id="img" type="button">결과 카드 저장</button>
+        <button class="b2" id="again" type="button">다시 하기</button>
+        <button class="b3" id="all" type="button">8가지 겨울 아우터 유형 전부 보기</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+    <section class="card more">
+      <a href="https://blog.naver.com/jjun0306" target="_blank" rel="noopener"><b>Jo프로의 일상 블로그</b>경제·생활 정보부터 AI 영상까지, 테스트 만든 사람의 블로그</a>
+      <a class="ad" href="https://higgsfield.ai?fpr=junbyoung-cf39f6" target="_blank" rel="noopener sponsored"><b>#광고 내 겨울 코디를 AI 영상으로?</b>글과 그림으로 AI 영상을 만드는 도구 Higgsfield<br><small>제휴 링크입니다. 가입·구매 시 수수료를 받을 수 있습니다.</small></a>
+    </section>
+  </div>
+
+  <section class="card sec" id="v-all" hidden>
+    <h3>겨울 아우터 8유형 도감</h3>
+    <div class="dex" id="all-list"></div>
+    <button class="back" id="all-back" type="button">← 돌아가기</button>
+  </section>
+
+  <div class="foot">재미로 보는 테스트예요. 답변은 어디에도 저장되지 않아요.<br>특정 브랜드·제품과 관계없어요. 그림은 모두 AI로 그린 가상 캐릭터예요.<br>만든 사람 <a href="https://chaesorablue.github.io/" target="_blank" rel="noopener">Jo프로</a></div>
+</div>
+
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+
+<script>
+/* 세 축: 우선순위(W 따뜻함 최우선 / S 멋·핏 최우선), 활동(A 밖에서 신나게 / C 차분하고 단정하게), 취향(N 요즘 유행 / V 오래 입는 레트로). 각 축 첫 질문은 1.5점이라 동점이 없음 */
+const Q = [
+  {ax:0,t:"아침 기온 영하 5도, 옷장 앞에서 나는?",a:"일단 제일 따뜻한 옷부터 꺼낸다",b:"그래도 오늘 코디가 먼저다"},
+  {ax:1,t:"눈 오는 주말, 끌리는 외출은?",a:"눈썰매장이나 겨울 캠핑",b:"따뜻한 카페나 전시회"},
+  {ax:2,t:"새 겨울옷을 고를 때 나는?",a:"올해 유행하는 스타일부터 체크",b:"10년은 입을 수 있는 걸로"},
+  {ax:0,t:"길에서 칼바람이 불어온다!",a:"지퍼 끝까지 올리고 모자까지 쓴다",b:"목도리 하나로 멋은 지킨다"},
+  {ax:1,t:"겨울에 자주 신는 신발은?",a:"푹신한 운동화나 방한화",b:"깔끔한 구두나 첼시 부츠"},
+  {ax:2,t:"옷장 정리하다 부모님의 20년 전 코트를 발견했다!",a:"신기하지만 내 스타일은 아니야",b:"오, 지금 입어도 멋진데?"},
+  {ax:0,t:"겨울 사진을 찍을 때 나는?",a:"볼이 빨개져도 따뜻한 게 최고",b:"좀 추워도 코트 핏이 살아야지"},
+  {ax:1,t:"함박눈이 펑펑 내리는 날!",a:"밖으로 뛰어나가 눈사람 만들기",b:"창가에서 따뜻한 차 마시며 구경"},
+  {ax:2,t:"겨울옷 쇼핑은 어디서?",a:"요즘 뜨는 쇼핑 앱 신상 코너",b:"단골 매장이나 빈티지 가게"},
+  {ax:0,t:"버스를 기다리는 10분, 내 필수템은?",a:"주머니 속 핫팩 두 개",b:"코트 색에 맞춘 장갑"},
+  {ax:1,t:"겨울 여행으로 가고 싶은 곳은?",a:"스키장이나 눈 덮인 산",b:"조용한 온천 마을"},
+  {ax:2,t:"친구가 내 겨울옷을 칭찬한다면 듣고 싶은 말은?",a:"\"그거 요즘 핫한 거지?\"",b:"\"그거 어디서 났어? 분위기 있다\""},
+];
+const T = {
+  WAN:{k:"short",n:"볼륨 숏패딩 출근 러너형",pt:"추위 무시 기동력",c:["#e3efff","#6f9fe0"],one:"빵빵한 숏패딩 하나 걸치고 어디든 빠르게 뛰어다니는 타입. 따뜻함과 요즘 감성을 둘 다 챙겨요.",tags:["숏패딩","겨울기동력","요즘감성"],
+    l:["겨울에도 발걸음이 제일 빨라요.","신상 패딩 색깔은 누구보다 먼저 알아요.","주머니에 늘 뭔가 간식이 들어 있어요."],
+    tip:"엉덩이를 덮는 기장도 하나 있으면 좋아요. 칼바람 부는 날엔 숏패딩만으로는 살짝 아쉬워요."},
+  WAV:{k:"fleece",n:"뽀글이 플리스 캠핑러형",pt:"포근한 친화력",c:["#f3eadf","#c49a6c"],one:"몇 년째 입은 뽀글이 플리스를 입고 겨울 캠핑, 불멍까지 즐기는 타입. 편하고 따뜻한 게 최고예요.",tags:["뽀글이","겨울캠핑","편한게최고"],
+    l:["오래 입어 보풀 난 옷에도 정이 있어요.","주말엔 밖에서 불멍하는 게 힐링이에요.","\"이거 따뜻해, 한번 입어 봐\"를 자주 말해요."],
+    tip:"플리스 위에 바람막이 하나만 걸치면 보온이 훨씬 올라가요. 바람에 약한 게 뽀글이의 유일한 약점!"},
+  WCN:{k:"longpad",n:"롱패딩 이불 무장형",pt:"완벽한 방한 준비",c:["#e6e8f5","#7f86c2"],one:"발목까지 오는 롱패딩으로 걸어 다니는 이불을 완성하는 타입. 추운 날에도 여유롭게 차분해요.",tags:["롱패딩","걸어다니는이불","방한만렙"],
+    l:["일기예보 체감온도부터 확인해요.","목도리, 장갑, 핫팩까지 풀세트예요.","추운 날엔 약속 장소를 실내로 잡아요."],
+    tip:"실내에 들어가면 지퍼를 꼭 내려 주세요. 너무 꽁꽁 싸매면 오히려 땀 식어 감기 걸려요."},
+  WCV:{k:"mustang",n:"엄마 장롱 무스탕 레트로형",pt:"레트로 감각",c:["#f6e3d3","#b9784a"],one:"부모님 옷장에서 꺼낸 듯한 묵직한 무스탕이 잘 어울리는 타입. 따뜻함과 옛날 감성을 같이 입어요.",tags:["무스탕","레트로감성","장롱템"],
+    l:["오래된 물건에 얽힌 이야기를 좋아해요.","\"그거 어디서 샀어?\" 소리를 자주 들어요.","유행은 돌고 돈다고 믿어요."],
+    tip:"무스탕은 무거우니 안에는 얇은 니트로 가볍게! 오래된 옷은 입기 전에 바람에 한번 털어 주세요."},
+  SAN:{k:"layer",n:"바람막이 레이어드 힙스터형",pt:"코디 응용력",c:["#e2f5ef","#58b59a"],one:"경량 패딩 위에 바람막이, 후드까지 겹쳐 입으며 코디를 즐기는 타입. 활동적이면서도 멋을 놓치지 않아요.",tags:["레이어드","힙한겨울","코디장인"],
+    l:["옷 하나로 세 가지 코디를 만들어요.","색 조합 감각이 남달라요.","SNS 코디 사진을 자주 저장해요."],
+    tip:"겹쳐 입을 땐 맨 안쪽을 따뜻한 소재로! 멋도 체온이 있어야 오래 갑니다."},
+  SAV:{k:"duffle",n:"떡볶이 코트 감성형",pt:"풋풋한 감성",c:["#ffe4e0","#e08a7d"],one:"떡볶이 단추가 달린 더플코트에 털모자를 쓰고 겨울 골목을 누비는 타입. 귀엽고 풋풋한 감성이 매력이에요.",tags:["떡볶이코트","겨울감성","풋풋함"],
+    l:["첫눈 오는 날을 손꼽아 기다려요.","겨울 노래 플레이리스트가 따로 있어요.","붕어빵 파는 곳을 꿰고 있어요."],
+    tip:"후드 달린 코트는 눈 오는 날 우산 대신 든든해요. 장갑은 꼭 챙기세요!"},
+  SCN:{k:"longcoat",n:"미니멀 롱코트 시크형",pt:"깔끔한 분위기",c:["#ececec","#6b6b6b"],one:"군더더기 없는 롱코트 한 벌로 겨울 분위기를 완성하는 타입. 조용히 서 있어도 깔끔한 인상을 줘요.",tags:["롱코트","미니멀","시크한겨울"],
+    l:["옷장 색깔이 검정·회색·베이지예요.","코트 핏을 위해 안에는 얇게 입어요.","\"분위기 있다\"는 말을 자주 들어요."],
+    tip:"코트 안에 얇은 히트텍이나 경량 조끼를 숨겨 입으세요. 핏도 살리고 체온도 지켜요."},
+  SCV:{k:"halfcoat",n:"체크 하프코트 클래식형",pt:"한결같은 품격",c:["#eee6d8","#9a7f55"],one:"체크 무늬 하프코트와 니트 목도리처럼 오래 입어도 질리지 않는 클래식을 고르는 타입. 단정하고 따뜻한 인상이에요.",tags:["하프코트","클래식","단정한겨울"],
+    l:["좋은 옷 하나를 오래 아껴 입어요.","유행보다 나한테 어울리는 게 중요해요.","옷 관리법을 은근히 잘 알아요."],
+    tip:"클래식에도 작은 포인트 하나! 빨간 목도리나 털모자로 겨울 분위기를 더해 보세요."},
+};
+const BEST = {WAN:"SCV",SCV:"WAN",WAV:"SCN",SCN:"WAV",WCN:"SAV",SAV:"WCN",WCV:"SAN",SAN:"WCV"};
+const WORST = {WAN:"WCV",WCV:"WAN",WAV:"SAN",SAN:"WAV",WCN:"SCV",SCV:"WCN",SAV:"SCN",SCN:"SAV"};
+const AX = [["W","S"],["A","C"],["N","V"]];
+const byK = Object.fromEntries(Object.entries(T).map(([code,v])=>[v.k,code]));
+const $ = id => document.getElementById(id);
+const pic = r => `${r.k}.jpg`;
+const URL0 = "https://chaesorablue.github.io/winter-outer/";
+const BG0 = ["#eef4fb","#d6e4f5"];
+let i = 0, ans = [], cur = null, myCode = null;
+
+function show(v){ ["v-intro","v-q","v-res","v-all"].forEach(x=>$(x).hidden = x!==v); scrollTo({top:0,behavior:"smooth"}); }
+function bg(c){ const s = document.documentElement.style; s.setProperty("--bg1", c[0]); s.setProperty("--bg2", c[1]); }
+
+function ask(){
+  const q = Q[i];
+  $("prog").style.width = (i/Q.length*100)+"%";
+  $("qn").textContent = `Q${i+1} / ${Q.length}`;
+  $("qt").textContent = q.t;
+  $("opts").innerHTML = "";
+  [["a",q.a],["b",q.b]].forEach(([k,txt])=>{
+    const b = document.createElement("button"); b.className="opt"; b.type="button"; b.id=`opt-${k}`; b.textContent = txt;
+    b.onclick = () => { ans[i] = k; i++; i < Q.length ? ask() : finish(); };
+    $("opts").appendChild(b);
+  });
+  $("back").hidden = i===0;
+}
+function finish(){
+  const sc = [0,0,0];
+  Q.forEach((q,n)=>{ const w = n<3 ? 1.5 : 1; sc[q.ax] += ans[n]==="a" ? w : -w; });
+  const code = sc.map((s,n)=>AX[n][s>0?0:1]).join("");
+  myCode = code;
+  history.replaceState(null,"","#"+T[code].k);
+  result(code, "mine");
+}
+function result(code, from){
+  cur = code; const r = T[code];
+  bg(r.c);
+  $("r-lab").textContent = from==="mine" ? "겨울에 나는" : from==="dex" ? "겨울 아우터 도감" : "겨울에 친구는";
+  $("r-img").src = pic(r); $("r-img").alt = `${r.n} AI 일러스트, ${r.pt}`;
+  $("r-name").textContent = r.n; $("r-one").textContent = r.one;
+  $("r-tags").innerHTML = r.tags.map(t=>`<span>#${t}</span>`).join("");
+  $("r-list").innerHTML = r.l.map(t=>`<li>${t}</li>`).join("");
+  const b = T[BEST[code]], w = T[WORST[code]];
+  $("r-match").innerHTML = `<div class="m"><span class="k">찰떡 케미</span><img src="${pic(b)}" alt="" loading="lazy"><b>${b.n}</b></div><div class="m"><span class="k">같이 쇼핑하면 티격태격</span><img src="${pic(w)}" alt="" loading="lazy"><b>${w.n}</b></div>`;
+  $("r-tip").textContent = r.tip;
+  $("again").textContent = myCode ? "다시 하기" : "나도 해 보기";
+  show("v-res");
+}
+
+function toast(t){ $("toast").textContent = t; setTimeout(()=>{ if($("toast").textContent===t) $("toast").textContent=""; }, 2500); }
+function shareUrl(){ return URL0 + "#" + T[cur].k; }
+function shareText(){ return cur===myCode ? `겨울에 나는 ${T[cur].n}! 너는 롱패딩파야 코트파야?` : `겨울 아우터 테스트에 ${T[cur].n}도 있어! 너는 뭐가 나올까?`; }
+async function copy(){
+  try { await navigator.clipboard.writeText(shareText()+"\n"+shareUrl()); toast("링크를 복사했어요. 친구에게 붙여 넣어 보세요!"); }
+  catch(e){ prompt("이 링크를 복사하세요", shareUrl()); }
+}
+
+function wrapText(ctx, text, x, y, maxW, lh){
+  let line = "", lines = [];
+  for (const w of text.split(" ")){ const test = line ? line+" "+w : w; if (ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; } else line = test; }
+  lines.push(line); lines.forEach((l,n)=>ctx.fillText(l, x, y+n*lh)); return lines.length;
+}
+function loadImg(src){ return new Promise((ok,no)=>{ const m = new Image(); m.onload = () => ok(m); m.onerror = no; m.src = src; }); }
+async function card(){
+  await document.fonts.ready;
+  const r = T[cur], cv = $("cv"), ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0,0,1080,1350); g.addColorStop(0,r.c[0]); g.addColorStop(1,r.c[1]);
+  ctx.fillStyle = g; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle = "rgba(255,253,248,.92)"; ctx.beginPath(); ctx.roundRect(60,60,960,1230,56); ctx.fill();
+  ctx.textAlign = "center"; ctx.fillStyle = "#665a78"; ctx.font = "40px Jua, sans-serif";
+  ctx.fillText(cur===myCode ? "겨울에 나는" : "겨울 아우터 유형 테스트", 540, 140);
+  try {
+    const m = await loadImg(pic(r));
+    ctx.save(); ctx.beginPath(); ctx.roundRect(270,175,540,540,40); ctx.clip(); ctx.drawImage(m,270,175,540,540); ctx.restore();
+  } catch(e){}
+  ctx.fillStyle = "#33264a"; ctx.font = (r.n.length > 12 ? "66px" : "76px") + " Jua, sans-serif"; ctx.fillText(r.n, 540, 815);
+  ctx.font = "40px 'Gowun Dodum', sans-serif";
+  const n = wrapText(ctx, r.one, 540, 890, 840, 58);
+  ctx.font = "36px 'Gowun Dodum', sans-serif"; ctx.fillStyle = "#284c85";
+  ctx.fillText(r.tags.map(t=>"#"+t).join("  "), 540, 900 + n*58 + 24);
+  ctx.fillStyle = "#665a78"; ctx.font = "36px Jua, sans-serif";
+  ctx.fillText(`찰떡 케미 ${T[BEST[cur]].n}`, 540, 1160);
+  ctx.font = "28px 'Gowun Dodum', sans-serif"; ctx.fillText("겨울 아우터 유형 테스트 · chaesorablue.github.io/winter-outer", 540, 1225);
+  return new Promise(res => cv.toBlob(res, "image/png"));
+}
+async function saveImg(){
+  const blob = await card(), name = `겨울아우터_${T[cur].n}.png`;
+  const file = new File([blob], name, {type:"image/png"});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    try { await navigator.share({files:[file], text: shareText()+" "+shareUrl()}); return; } catch(e){ if (e.name==="AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000); toast("결과 카드를 저장했어요.");
+}
+async function share(){
+  if (navigator.share) { try { await navigator.share({title:"겨울 아우터 유형 테스트", text:shareText(), url:shareUrl()}); return; } catch(e){ if (e.name==="AbortError") return; } }
+  copy();
+}
+function all(){
+  $("all-list").innerHTML = Object.entries(T).map(([code,r])=>
+    `<button type="button" data-code="${code}"><img src="${pic(r)}" alt="" loading="lazy"><span><b>${r.n}</b><small>${r.tags.map(t=>"#"+t).join(" ")}</small></span></button>`).join("");
+  $("all-list").querySelectorAll("button").forEach(b => b.onclick = () => {
+    const c = b.dataset.code; history.replaceState(null,"","#"+T[c].k); result(c, c===myCode ? "mine" : "dex");
+  });
+  show("v-all");
+}
+
+$("mosaic").innerHTML = Object.values(T).map(r=>`<img src="${pic(r)}" alt="">`).join("");
+$("start").onclick = () => { i = 0; ans = []; show("v-q"); ask(); };
+$("back").onclick = () => { if (i>0){ i--; ask(); } };
+$("again").onclick = () => { history.replaceState(null,"",location.pathname); bg(BG0); i=0; ans=[]; show("v-q"); ask(); };
+$("cp").onclick = copy; $("sh").onclick = share; $("img").onclick = saveImg; $("all").onclick = all;
+$("all-back").onclick = () => cur ? show("v-res") : show("v-intro");
+function route(){
+  const code = byK[location.hash.slice(1)];
+  if (code) result(code, code===myCode ? "mine" : "friend");
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
